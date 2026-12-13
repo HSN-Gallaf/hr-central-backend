@@ -7,20 +7,20 @@ const userSchema = new mongoose.Schema(
       required: true,
       unique: true,
       trim: true,
-      lowercase:true
+      lowercase: true,
     },
     hashedPassword: {
       type: String,
-      required: true
+      required: true,
     },
     role: {
       type: String,
-      enum: ['admin', 'manager', 'hr', 'employee'],
-      default: 'employee'
+      enum: ["admin", "manager", "hr", "employee"],
+      default: "employee",
     },
     isActive: {
       type: Boolean,
-      default: true,
+      default: false,
     },
   },
   { timestamps: true },
