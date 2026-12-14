@@ -5,10 +5,16 @@ const positionSchema = new mongoose.Schema(
     title: {
       type: String,
       required: true,
+      unique: true,
     },
     description: {
       type: String,
       required: true,
+    },
+    isActive: {
+      type: String,
+      enum: ["active", "inactive"],
+      default: "active",
     },
     department: {
       type: mongoose.Schema.Types.ObjectId,
