@@ -21,16 +21,16 @@ const employeeSchema = new mongoose.Schema(
     hireDate: {
       type: Date,
       required: true,
-      default: Date.now(),
+      default: Date.now,
     },
     employmentStatus: {
       type: String,
       enum: [
         "active",
         "suspended",
-        "probations",
+        "probation",
         "notice period",
-        "resinged",
+        "resigned",
         "retired",
       ],
     },
@@ -45,10 +45,17 @@ const employeeSchema = new mongoose.Schema(
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
+      unique: true,
+    },
+    department: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Department",
+      required: true,
     },
     position: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Position",
+      required: true,
     },
   },
   {

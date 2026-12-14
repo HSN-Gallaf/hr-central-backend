@@ -19,24 +19,12 @@ const departmentSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "Employee",
     },
-    employees: [
-      {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Employee",
-      },
-    ],
-    positions: [
-      {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Position",
-      },
-    ],
-    vacancies: [
-      {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Vacancy",
-      },
-    ],
+    // vacancies: [
+    //   {
+    //     type: mongoose.Schema.Types.ObjectId,
+    //     ref: "Vacancy",
+    //   },
+    // ],
   },
   {
     timestamps: true,
