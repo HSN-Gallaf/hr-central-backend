@@ -4,14 +4,14 @@ const Position = require("../models/Position");
 
 const createOneDepartment = async (req, res) => {
   try {
-    const foundManger = await Employee.findById(manager);
-
-    if (!foundManger) res.status(404).json({ message: "Manager not found" });
-
     const { name, description, status, manager } = req.body;
 
     if (!name)
       return res.status(400).json({ message: "Department name is required" });
+
+    const foundManger = await Employee.findById(manager);
+
+    if (!foundManger) res.status(404).json({ message: "Manager not found" });
 
     const department = await Department.create({
       name: name,
@@ -101,14 +101,14 @@ const updateOneDepartment = async (req, res) => {
     if (!foundDepartment)
       return res.status(404).json({ message: "Department not found" });
 
-    const foundManger = await Employee.findById(manager);
-
-    if (!foundManger) res.status(404).json({ message: "Manager not found" });
-
     const { name, description, manager, status } = req.body;
 
     if (!name)
       return res.status(400).json({ message: "Department name is required" });
+
+    const foundManger = await Employee.findById(manager);
+
+    if (!foundManger) res.status(404).json({ message: "Manager not found" });
 
     const department = await Department.findByIdAndUpdate(
       req.params.departmentId,
