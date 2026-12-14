@@ -1,9 +1,10 @@
 const Department = require("../models/Department");
+const Employee = require("../models/Employee");
 const Position = require("../models/Position");
 
 const createOneDepartment = async (req, res) => {
   try {
-    const { name, description, manager, status } = req.body;
+    const { name, description, status, manager } = req.body;
 
     if (!name)
       return res.status(400).json({ message: "Department name is required" });
@@ -12,6 +13,7 @@ const createOneDepartment = async (req, res) => {
       name: name,
       description: description,
       manager: manager,
+      status: status,
     });
 
     return res.status(201).json(department);
@@ -37,9 +39,15 @@ const createOneDepartment = async (req, res) => {
 
 const getAllManagers = async (req, res) => {
   try {
-    const foundManagers = await Position.find({ title: "manager" }).populate(
-      "employees",
-    );
+    // const foundManagers = await Position.find({ title: "manager" }).populate(
+    //   "employees",
+    // );
+    const foundPosition = await Position.findOne({ title: "manager" });
+
+    if (!foundPosition)
+      return res.status(404).json({ message: "Position not found" });
+
+    const foundManagers = await Employee.find({ position: foundPosition._id });
 
     res.status(200).json(foundManagers);
   } catch (err) {
@@ -89,7 +97,7 @@ const updateOneDepartment = async (req, res) => {
     if (!foundDepartment)
       return res.status(404).json({ message: "Department not found" });
 
-    const { name, description, manager } = req.body;
+    const { name, description, manager, status } = req.body;
 
     if (!name)
       return res.status(400).json({ message: "Department name is required" });
@@ -100,6 +108,7 @@ const updateOneDepartment = async (req, res) => {
         name: name,
         description: description,
         manager: manager,
+        status: status,
       },
     );
 
