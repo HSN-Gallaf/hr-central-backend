@@ -10,10 +10,21 @@ const departmentSchema = new mongoose.Schema(
     description: {
       type: String,
     },
+    status: {
+      type: String,
+      enum: ["active", "inactive"],
+      default: "active",
+    },
     manager: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Employee",
     },
+    employees: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Employee",
+      },
+    ],
     positions: [
       {
         type: mongoose.Schema.Types.ObjectId,
