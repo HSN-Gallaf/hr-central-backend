@@ -123,3 +123,11 @@ const updateOneDepartment = async (req, res) => {
     });
   }
 };
+
+module.exports = {
+  createOneDepartment,
+  getAllManagers,
+  getAllDepartments,
+  getOneDepartment,
+  updateOneDepartment,
+};
