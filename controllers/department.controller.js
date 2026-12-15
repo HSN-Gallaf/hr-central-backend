@@ -11,7 +11,7 @@ const createOneDepartment = async (req, res) => {
 
     const foundManger = await Employee.findById(manager);
 
-    if (!foundManger)
+    if (manager && !foundManger)
       return res.status(404).json({ message: "Manager not found" });
 
     const department = await Department.create({
@@ -104,12 +104,9 @@ const updateOneDepartment = async (req, res) => {
 
     const { name, description, manager, status } = req.body;
 
-    if (!name)
-      return res.status(400).json({ message: "Department name is required" });
-
     const foundManger = await Employee.findById(manager);
 
-    if (!foundManger)
+    if (manager && !foundManger)
       return res.status(404).json({ message: "Manager not found" });
 
     const department = await Department.findByIdAndUpdate(
@@ -119,6 +116,10 @@ const updateOneDepartment = async (req, res) => {
         description: description,
         manager: manager,
         status: status,
+      },
+      {
+        returnDocument: "after",
+        runValidators: true,
       },
     );
 

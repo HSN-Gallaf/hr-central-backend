@@ -27,8 +27,10 @@ router.get(
 );
 
 router.put(
-  ":departmentId",
+  "/:departmentId",
   verifyToken,
   isAllowed,
   departmentController.updateOneDepartment,
 );
+
+module.exports = router;
