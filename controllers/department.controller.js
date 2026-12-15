@@ -104,6 +104,8 @@ const updateOneDepartment = async (req, res) => {
 
     const { name, description, manager, status } = req.body;
 
+    req.body.manager = req.body.manager ? req.body.manager : null;
+
     const foundManger = await Employee.findById(manager);
 
     if (manager && !foundManger)
@@ -114,7 +116,7 @@ const updateOneDepartment = async (req, res) => {
       {
         name: name,
         description: description,
-        manager: manager,
+        manager: manager || null,
         status: status,
       },
       {
