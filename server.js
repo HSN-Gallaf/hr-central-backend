@@ -23,9 +23,9 @@ app.use(morgan("dev"));
 
 // Routes
 app.use("/auth", authRoutes);
-app.use("/employee", employeeRoutes);
-app.use("/department", departmentRoutes);
-app.use("/position", positionRoutes);
+app.use("/employees", employeeRoutes);
+app.use("/departments", departmentRoutes);
+app.use("/positions", positionRoutes);
 
 // connect to database and listen on Port 3000
 async function startServer() {
