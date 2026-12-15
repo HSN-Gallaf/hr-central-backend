@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const { isEmail } = require("validator");
 
 const userSchema = new mongoose.Schema(
   {
@@ -8,6 +9,10 @@ const userSchema = new mongoose.Schema(
       unique: true,
       trim: true,
       lowercase: true,
+      validate: {
+        validator: isEmail,
+        message: "Please enter a valid email address",
+      },
     },
     hashedPassword: {
       type: String,
@@ -21,6 +26,12 @@ const userSchema = new mongoose.Schema(
     isActive: {
       type: Boolean,
       default: false,
+    },
+    hashedToken: {
+      type: String,
+    },
+    passwordResetExpires: {
+      type: Date,
     },
   },
   { timestamps: true },

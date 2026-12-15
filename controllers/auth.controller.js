@@ -1,10 +1,11 @@
 const bcrypt = require("bcrypt");
 const User = require("../models/User");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 
 async function signUp(req, res) {
   try {
-    const { username, password, role } = req.body;
+    const { username, password, role, isActive } = req.body;
 
     // Validation
     if (!username || !password)
@@ -20,6 +21,7 @@ async function signUp(req, res) {
       username,
       hashedPassword: await bcrypt.hash(password, 12),
       role: role,
+      isActive,
     });
 
     const { _id, createdAt, updatedAt } = user;
@@ -61,6 +63,9 @@ async function signIn(req, res) {
     if (!user) {
       return res.status(401).json({ message: "Invalid credentials." });
     }
+
+    if (!user.isActive)
+      return res.status(403).json({ message: "Account not activated yet" });
 
     const isPasswordCorrect = await bcrypt.compare(
       password,
@@ -116,8 +121,75 @@ async function verifyUser(req, res) {
   }
 }
 
+const resetPassword = async (req, res) => {
+  try {
+    const { token, password } = req.body;
+
+    // Validation
+    if (!password || !token)
+      return res
+        .status(400)
+        .json({ message: "Token and password are required." });
+
+    if (password.length < 6)
+      return res
+        .status(400)
+        .json({ message: "Password must be more than 6 characters" });
+
+    const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
+
+    const foundUser = await User.findOne({
+      hashedToken: hashedToken,
+      passwordResetExpires: { $gt: Date.now() },
+    });
+
+    if (!foundUser)
+      return res
+        .status(404)
+        .json({ message: "Reset link is invalid or has expired." });
+
+    if (foundUser.isActive)
+      return res
+        .status(403)
+        .json({ message: "You are not allowed to reset your password" });
+
+    const updatedUser = await User.findByIdAndUpdate(
+      foundUser._id,
+      {
+        hashedPassword: await bcrypt.hash(password, 12),
+        isActive: true,
+        $unset: {
+          hashedToken: "",
+          passwordResetExpires: "",
+        },
+      },
+      { returnDocument: "after", runValidators: true },
+    );
+
+    const { _id, updatedAt } = updatedUser;
+
+    res.status(200).json({
+      username: updatedUser.username,
+      id: _id,
+      updatedAt: updatedAt,
+    });
+  } catch (err) {
+    console.log(err);
+    if (err.name === "ValidationError") {
+      return res.status(400).json({
+        message: err.message,
+      });
+    }
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
+
 module.exports = {
   signUp,
   signIn,
   verifyUser,
+  resetPassword,
 };
