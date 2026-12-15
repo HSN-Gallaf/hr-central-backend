@@ -81,7 +81,7 @@ const updateOnePosition = async (req, res) => {
     if (!foundPosition)
       return res.status(404).json({ message: "Position not found" });
 
-    const { title, description, department } = req.body;
+    const { title, description, department, isActive } = req.body;
 
     const foundDepartment = await Department.findById(department);
 
@@ -93,8 +93,12 @@ const updateOnePosition = async (req, res) => {
       {
         title: title,
         description: description,
-        status: status,
+        isActive: isActive,
         department: department,
+      },
+      {
+        returnDocument: "after",
+        runValidators: true,
       },
     );
 

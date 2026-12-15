@@ -10,6 +10,7 @@ const connectToDB = require("./config/db.js");
 const authRoutes = require("./routes/auth.routes");
 const employeeRoutes = require("./routes/employee.routes");
 const departmentRoutes = require("./routes/department.routes.js");
+const positionRoutes = require("./routes/position.routes.js");
 
 // Middleware
 app.use(
@@ -24,6 +25,7 @@ app.use(morgan("dev"));
 app.use("/auth", authRoutes);
 app.use("/employee", employeeRoutes);
 app.use("/department", departmentRoutes);
+app.use("/position", positionRoutes);
 
 // connect to database and listen on Port 3000
 async function startServer() {

@@ -20,3 +20,5 @@ router.put(
   isAllowed,
   positionController.updateOnePosition,
 );
+
+module.exports = router;

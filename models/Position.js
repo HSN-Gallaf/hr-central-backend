@@ -6,10 +6,11 @@ const positionSchema = new mongoose.Schema(
       type: String,
       required: true,
       unique: true,
+      lowercase: true,
+      trim: true,
     },
     description: {
       type: String,
-      required: true,
     },
     isActive: {
       type: String,
