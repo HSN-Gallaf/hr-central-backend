@@ -66,7 +66,7 @@ const getAllManagers = async (req, res) => {
 
 const getAllDepartments = async (req, res) => {
   try {
-    const departments = await Department.find();
+    const departments = await Department.find().populate("manager");
 
     return res.status(200).json(departments);
   } catch (err) {
