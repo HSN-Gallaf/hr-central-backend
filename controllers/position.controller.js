@@ -45,7 +45,7 @@ const createOnePosition = async (req, res) => {
 
 const getAllPositions = async (req, res) => {
   try {
-    const allPositions = await Position.find();
+    const allPositions = await Position.find().populate("department");
 
     return res.status(200).json(allPositions);
   } catch (err) {
@@ -81,7 +81,7 @@ const updateOnePosition = async (req, res) => {
     if (!foundPosition)
       return res.status(404).json({ message: "Position not found" });
 
-    const { title, description, department, isActive } = req.body;
+    const { title, description, department, status } = req.body;
 
     const foundDepartment = await Department.findById(department);
 
@@ -93,7 +93,7 @@ const updateOnePosition = async (req, res) => {
       {
         title: title,
         description: description,
-        isActive: isActive,
+        status: status,
         department: department,
       },
       {

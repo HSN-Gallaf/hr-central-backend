@@ -12,7 +12,7 @@ const positionSchema = new mongoose.Schema(
     description: {
       type: String,
     },
-    isActive: {
+    status: {
       type: String,
       enum: ["active", "inactive"],
       default: "active",
