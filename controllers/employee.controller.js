@@ -98,7 +98,10 @@ const createOneEmployee = async (req, res) => {
 
 const getAllEmployees = async (req, res) => {
   try {
-    const allEmployees = await Employee.find();
+    const allEmployees = await Employee.find().populate([
+      "department",
+      "position",
+    ]);
 
     return res.status(200).json(allEmployees);
   } catch (err) {
