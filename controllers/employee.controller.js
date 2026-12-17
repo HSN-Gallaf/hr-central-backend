@@ -121,7 +121,9 @@ const getAllEmployees = async (req, res) => {
 
 const getOneEmployee = async (req, res) => {
   try {
-    const foundEmployee = await Employee.findById(req.params.employeeId);
+    const foundEmployee = await Employee.findById(
+      req.params.employeeId,
+    ).populate(["department", "position"]);
 
     if (!foundEmployee)
       return res.status(404).json({ message: "Employee not found" });
