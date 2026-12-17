@@ -6,18 +6,20 @@ const createOneDepartment = async (req, res) => {
   try {
     const { name, description, status, manager } = req.body;
 
+    const departmentManager = manager ? manager : null;
+
     if (!name)
       return res.status(400).json({ message: "Department name is required" });
 
-    const foundManger = await Employee.findById(manager);
+    const foundManger = await Employee.findById(departmentManager);
 
-    if (manager && !foundManger)
+    if (departmentManager && !foundManger)
       return res.status(404).json({ message: "Manager not found" });
 
     const department = await Department.create({
       name: name,
       description: description,
-      manager: manager,
+      manager: departmentManager,
       status: status,
     });
 
