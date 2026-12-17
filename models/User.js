@@ -33,6 +33,11 @@ const userSchema = new mongoose.Schema(
     passwordResetExpires: {
       type: Date,
     },
+    employee: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Employee",
+      // unique: true,
+    },
   },
   { timestamps: true },
 );

@@ -66,28 +66,34 @@ const createOneEmployee = async (req, res) => {
       username: username,
       hashedPassword: await bcrypt.hash(tempPassword, 12),
       role: role,
+      employee: employee._id,
     });
-
     await sendResetLink(craetedUser);
 
-    const updatedEmployee = await Employee.findByIdAndUpdate(
-      employee._id,
-      {
-        user: craetedUser._id,
-      },
-      {
-        returnDocument: "after",
-        runValidators: true,
-      },
-    );
+    // const updatedEmployee = await Employee.findByIdAndUpdate(
+    //   employee._id,
+    //   {
+    //     user: craetedUser._id,
+    //   },
+    //   {
+    //     returnDocument: "after",
+    //     runValidators: true,
+    //   },
+    // );
 
-    return res.status(201).json(updatedEmployee);
+    return res.status(201).json(craetedUser);
   } catch (err) {
     console.log(err);
     if (err.name === "ValidationError") {
       return res.status(400).json({
         message: err.message,
       });
+    }
+
+    if (err.code === 11000) {
+      return res
+        .status(400)
+        .json({ message: "This email/username is already registered." });
     }
 
     return res.status(500).json({
@@ -194,15 +200,41 @@ const updateOneEmployee = async (req, res) => {
       },
     );
 
-    // const
+    const foundUser = await User.findOne({ employee: employee._id });
 
-    return res.status(201).json(employee);
+    if (!foundUser)
+      return res
+        .status(404)
+        .json({ message: "This employee does not have user account" });
+
+    const updatedUser = await User.findByIdAndUpdate(
+      foundUser._id,
+      {
+        username: username,
+        role: role,
+      },
+      {
+        returnDocument: "after",
+        runValidators: true,
+      },
+    );
+
+    return res.status(200).json({
+      employee: employee,
+      user: updatedUser,
+    });
   } catch (err) {
     console.log(err);
     if (err.name === "ValidationError") {
       return res.status(400).json({
         message: err.message,
       });
+    }
+
+    if (err.code === 11000) {
+      res
+        .status(400)
+        .json({ message: "This email/username is already registred." });
     }
 
     return res.status(500).json({

@@ -1,9 +1,8 @@
 const router = require("express").Router();
 const verifyToken = require("../middleware/verifyToken");
-const isAllowed = require("../middleware/isAllowed");
 const authController = require("../controllers/auth.controller");
 
-router.post("/sign-up", isAllowed, authController.signUp);
+router.post("/sign-up", authController.signUp);
 
 router.post("/sign-in", authController.signIn);
 

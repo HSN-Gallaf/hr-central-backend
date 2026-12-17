@@ -11,8 +11,10 @@ const employeeSchema = new mongoose.Schema(
       required: true,
     },
     phone: {
-      type: Number,
+      type: String,
       required: true,
+      minLength: [8, "Phone number must be exactly 8 characters"],
+      maxLength: [8, "Phone number must be exactly 8 characters"],
     },
     city: {
       type: String,
@@ -42,11 +44,11 @@ const employeeSchema = new mongoose.Schema(
       type: String,
       enum: ["full-time", "part-time", "training", "contract"],
     },
-    user: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      unique: true,
-    },
+    // user: {
+    //   type: mongoose.Schema.Types.ObjectId,
+    //   ref: "User",
+    //   unique: true,
+    // },
     department: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Department",
