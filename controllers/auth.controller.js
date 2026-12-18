@@ -123,18 +123,23 @@ async function verifyUser(req, res) {
 
 const resetPassword = async (req, res) => {
   try {
-    const { token, password } = req.body;
+    const { token, password, confirmPassword } = req.body;
 
     // Validation
-    if (!password || !token)
-      return res
-        .status(400)
-        .json({ message: "Token and password are required." });
+    if (!password || !token || !confirmPassword)
+      return res.status(400).json({
+        message: "Token, password, and confirm password are required.",
+      });
 
     if (password.length < 6)
       return res
         .status(400)
         .json({ message: "Password must be more than 6 characters" });
+
+    if (password !== confirmPassword)
+      res
+        .status(400)
+        .json({ message: "Password and confirm password does not match" });
 
     const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
 
