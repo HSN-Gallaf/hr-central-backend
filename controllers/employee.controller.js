@@ -128,7 +128,15 @@ const getOneEmployee = async (req, res) => {
     if (!foundEmployee)
       return res.status(404).json({ message: "Employee not found" });
 
-    return res.status(200).json(foundEmployee);
+    const foundUser = await User.findOne({ employee: foundEmployee._id });
+
+    if (!foundUser)
+      return res.status(404).json({ message: "User account not found" });
+
+    return res.status(200).json({
+      employee: foundEmployee,
+      user: foundUser,
+    });
   } catch (err) {
     console.log(err);
 
