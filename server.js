@@ -29,7 +29,7 @@ app.use("/employees", employeeRoutes);
 app.use("/departments", departmentRoutes);
 app.use("/positions", positionRoutes);
 app.use("/requests", requestRoutes);
-app.use("/preformace-review", preformanceReviewRoutes);
+app.use("/preformance-review", preformanceReviewRoutes);
 
 // connect to database and listen on Port 3000
 async function startServer() {
