@@ -105,7 +105,7 @@ const updateOneRequest = async (req, res) => {
       return res.status(404).json({ message: "User account not found" });
 
     if (!foundRequest.employee.equals(foundUser.employee))
-      res
+      return res
         .status(404)
         .json({ message: "You are not authorize to update this request" });
 
