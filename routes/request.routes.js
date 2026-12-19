@@ -5,7 +5,7 @@ const router = require("express").Router();
 
 router.post("/", verifyToken, requestController.createOneRequest);
 
-router.get("/", isAllowed, verifyToken, requestController.getAllRequests);
+router.get("/", verifyToken, isAllowed, requestController.getAllRequests);
 
 router.get("/my-requests", verifyToken, requestController.getMyRequests);
 
@@ -15,8 +15,8 @@ router.put("/:requestId", verifyToken, requestController.updateOneRequest);
 
 router.post(
   "/:requestId/review",
-  isAllowed,
   verifyToken,
+  isAllowed,
   requestController.reviewRequest,
 );
 
