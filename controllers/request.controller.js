@@ -1,4 +1,5 @@
 const Request = require("../models/Request");
+const User = require("../models/User");
 
 const createOneRequest = async (req, res) => {
   try {
@@ -9,11 +10,16 @@ const createOneRequest = async (req, res) => {
         .status(400)
         .json({ message: "Request type and description is required" });
 
+    const foundUser = await User.findOne({ _id: req.user._id });
+
+    if (!foundUser)
+      return res.status(404).json({ message: "User account not found" });
+
     const createdRequest = await Request.create({
       requestType: requestType,
       description: description,
       attachment: attachment,
-      employee: req.user._id,
+      employee: foundUser.employee,
     });
 
     return res.status(201).json(createdRequest);
@@ -47,8 +53,13 @@ const getAllRequests = async (req, res) => {
 
 const getMyRequests = async (req, res) => {
   try {
+    const foundUser = await User.findOne({ _id: req.user._id });
+
+    if (!foundUser)
+      return res.status(404).json({ message: "User account not found" });
+
     const myRequests = await Request.find({
-      employee: req.user._id,
+      employee: foundUser.employee,
     }).populate(["employee", "reviewer"]);
 
     return res.status(200).json(myRequests);
