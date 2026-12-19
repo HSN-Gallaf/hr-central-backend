@@ -99,6 +99,16 @@ const updateOneRequest = async (req, res) => {
     if (!foundRequest)
       return res.status(404).json({ message: "Request not found" });
 
+    const foundUser = await User.findOne({ _id: req.user._id });
+
+    if (!foundUser)
+      return res.status(404).json({ message: "User account not found" });
+
+    if (!foundRequest.employee.equals(foundUser.employee))
+      res
+        .status(404)
+        .json({ message: "You are not authorize to update this request" });
+
     const { requestType, description, attachment } = req.body;
 
     const updatedRequest = await Request.findByIdAndUpdate(
