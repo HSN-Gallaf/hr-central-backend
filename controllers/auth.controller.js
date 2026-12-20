@@ -138,7 +138,7 @@ const resetPassword = async (req, res) => {
         .json({ message: "Password must be more than 6 characters" });
 
     if (password !== confirmPassword)
-      res
+      return res
         .status(400)
         .json({ message: "Password and confirm password does not match" });
 
