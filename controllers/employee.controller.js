@@ -70,17 +70,6 @@ const createOneEmployee = async (req, res) => {
     });
     await sendResetLink(craetedUser);
 
-    // const updatedEmployee = await Employee.findByIdAndUpdate(
-    //   employee._id,
-    //   {
-    //     user: craetedUser._id,
-    //   },
-    //   {
-    //     returnDocument: "after",
-    //     runValidators: true,
-    //   },
-    // );
-
     return res.status(201).json(craetedUser);
   } catch (err) {
     console.log(err);
@@ -104,7 +93,20 @@ const createOneEmployee = async (req, res) => {
 
 const getAllEmployees = async (req, res) => {
   try {
-    const allEmployees = await Employee.find().populate([
+    const { q, department } = req.query;
+    const filter = {};
+    if (req.query.q) {
+      filter["$or"] = [
+        { firstName: { $regex: q, $options: "i" } },
+        { lastName: { $regex: q, $options: "i" } },
+      ];
+    }
+
+    if (department) {
+      filter.department = department;
+    }
+
+    const allEmployees = await Employee.find(filter).populate([
       "department",
       "position",
     ]);
