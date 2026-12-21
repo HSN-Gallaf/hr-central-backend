@@ -20,8 +20,8 @@ async function signUp(req, res) {
     const user = await User.create({
       username,
       hashedPassword: await bcrypt.hash(password, 12),
-      role: role,
-      isActive,
+      // role: role,
+      isActive: true,
     });
 
     const { _id, createdAt, updatedAt } = user;

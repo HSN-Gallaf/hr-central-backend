@@ -44,11 +44,6 @@ const employeeSchema = new mongoose.Schema(
       type: String,
       enum: ["full-time", "part-time", "training", "contract"],
     },
-    // user: {
-    //   type: mongoose.Schema.Types.ObjectId,
-    //   ref: "User",
-    //   unique: true,
-    // },
     department: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Department",
