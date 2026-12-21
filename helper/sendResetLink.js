@@ -21,33 +21,13 @@ const checkEmail = async () => {
   }
 };
 
-const sendResetLink = async (user) => {
+const sendResetLink = async (email, rawToken) => {
   try {
-    const rawToken = crypto.randomBytes(32).toString("hex");
-    // console.log(rawToken);
-    const hashedToken = crypto
-      .createHash("sha256")
-      .update(rawToken)
-      .digest("hex");
-    const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
-
-    const updatedUser = await User.findByIdAndUpdate(
-      user._id,
-      {
-        hashedToken: hashedToken,
-        passwordResetExpires: expiresAt,
-      },
-      {
-        returnDocument: true,
-        runValidators: true,
-      },
-    );
-
     const resetUrl = `${process.env.CLIENT_URL}/set-password?token=${rawToken}`;
 
     const info = await transporter.sendMail({
       from: `"HR Team" <${process.env.SMTP_USER}>`,
-      to: user.username,
+      to: email,
       subject: "Set up your employee account password",
       text: `Hi,\n\nYour employee account has been created. Set your password using this link (expires in 24 hours):\n${resetUrl}`,
       html: `
@@ -58,8 +38,6 @@ const sendResetLink = async (user) => {
     });
 
     console.log("Message sent: %s", info.messageId);
-
-    return updatedUser;
   } catch (err) {
     console.error("Error while sending mail:", err);
     throw err;

@@ -5,6 +5,7 @@ const Department = require("../models/Department");
 const User = require("../models/User");
 const crypto = require("crypto");
 const bcrypt = require("bcrypt");
+const emailQueue = require("../queue/emailQueue");
 
 const createOneEmployee = async (req, res) => {
   try {
@@ -62,15 +63,41 @@ const createOneEmployee = async (req, res) => {
     const tempPassword = crypto.randomBytes(32).toString("hex");
     // const password = "123";
 
-    const craetedUser = await User.create({
+    const createdUser = await User.create({
       username: username,
       hashedPassword: await bcrypt.hash(tempPassword, 12),
       role: role,
       employee: employee._id,
     });
-    await sendResetLink(craetedUser);
 
-    return res.status(201).json(craetedUser);
+    const rawToken = crypto.randomBytes(32).toString("hex");
+    // console.log(rawToken);
+    const hashedToken = crypto
+      .createHash("sha256")
+      .update(rawToken)
+      .digest("hex");
+    const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+
+    const updatedUser = await User.findByIdAndUpdate(
+      createdUser._id,
+      {
+        hashedToken: hashedToken,
+        passwordResetExpires: expiresAt,
+      },
+      {
+        returnDocument: true,
+        runValidators: true,
+      },
+    );
+
+    await emailQueue.add("send-reset-link", {
+      email: createdUser.username,
+      rawToken: rawToken,
+    });
+
+    // await sendResetLink(createdUser.username, rawToken);
+
+    return res.status(201).json(createdUser);
   } catch (err) {
     console.log(err);
     if (err.name === "ValidationError") {
