@@ -251,6 +251,21 @@ const restoreUser = async (req, res) => {
   }
 };
 
+const getAllUsers = async (req, res) => {
+  try {
+    const foundUsers = await User.find({
+      role: { $in: ["manager", "hr"] },
+    });
+
+    return res.status(200).json(foundUsers);
+  } catch (err) {
+    console.error(err);
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
 module.exports = {
   signUp,
   signIn,
@@ -258,4 +273,5 @@ module.exports = {
   resetPassword,
   deleteUser,
   restoreUser,
+  getAllUsers,
 };
