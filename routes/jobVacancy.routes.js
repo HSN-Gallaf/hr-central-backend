@@ -5,14 +5,9 @@ const router = require("express").Router();
 
 router.post("/", verifyToken, isAllowed, jobVacancyController.createOneVacancy);
 
-router.get("/", verifyToken, isAllowed, jobVacancyController.getAllVacancies);
+router.get("/", verifyToken, jobVacancyController.getAllVacancies);
 
-router.get(
-  "/:vacancyId",
-  verifyToken,
-  isAllowed,
-  jobVacancyController.getOneVacancy,
-);
+router.get("/:vacancyId", verifyToken, jobVacancyController.getOneVacancy);
 
 router.put(
   "/:vacancyId",
