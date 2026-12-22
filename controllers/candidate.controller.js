@@ -73,6 +73,19 @@ const getAllCandidates = async (req, res) => {
   }
 };
 
+const getMyCandidates = async (req, res) => {
+  try {
+    const myCandidates = await Candidate.find({ user: req.user._id });
+    return res.status(200).json(myCandidates);
+  } catch (err) {
+    console.log(err);
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
+
 const getOneCandidate = async (req, res) => {
   try {
     const foundCandidate = await Candidate.findById(req.params.candidateId);
