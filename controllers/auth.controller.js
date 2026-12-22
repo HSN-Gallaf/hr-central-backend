@@ -67,6 +67,12 @@ async function signIn(req, res) {
     if (!user.isActive)
       return res.status(403).json({ message: "Account not activated yet" });
 
+    if (user.isDeleted)
+      return res.status(403).json({
+        message:
+          "You are not allowed to access the system. Contact the company",
+      });
+
     const isPasswordCorrect = await bcrypt.compare(
       password,
       user.hashedPassword,
@@ -193,9 +199,63 @@ const resetPassword = async (req, res) => {
   }
 };
 
+const deleteUser = async (req, res) => {
+  try {
+    const foundUser = await User.findById(req.params.userId);
+
+    if (!foundUser)
+      return (res.status(404), json({ message: "User not found" }));
+
+    const updatedUser = await User.findByIdAndUpdate(foundUser._id, {
+      isDeleted: true,
+    });
+
+    return res.status(200).json(updatedUser);
+  } catch (err) {
+    console.log(err);
+    if (err.name === "ValidationError") {
+      return res.status(400).json({
+        message: err.message,
+      });
+    }
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
+
+const restoreUser = async (req, res) => {
+  try {
+    const foundUser = await User.findById(req.params.userId);
+
+    if (!foundUser)
+      return (res.status(404), json({ message: "User not found" }));
+
+    const updatedUser = await User.findByIdAndUpdate(foundUser._id, {
+      isDeleted: false,
+    });
+
+    return res.status(200).json(updatedUser);
+  } catch (err) {
+    console.log(err);
+    if (err.name === "ValidationError") {
+      return res.status(400).json({
+        message: err.message,
+      });
+    }
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
+
 module.exports = {
   signUp,
   signIn,
   verifyUser,
   resetPassword,
+  deleteUser,
+  restoreUser,
 };
