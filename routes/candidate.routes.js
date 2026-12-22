@@ -9,12 +9,7 @@ router.get("/", verifyToken, isAllowed, candidateController.getAllCandidates);
 
 router.get("/my-candidates", verifyToken, candidateController.getMyCandidates);
 
-router.get(
-  "/:candidateId",
-  verifyToken,
-  isAllowed,
-  candidateController.getOneCandidate,
-);
+router.get("/:candidateId", verifyToken, candidateController.getOneCandidate);
 
 router.put(
   "/:candidateId",
