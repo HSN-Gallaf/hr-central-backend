@@ -16,6 +16,7 @@ const preformanceReviewRoutes = require("./routes/preformanceReview.routes.js");
 const dashboardRoutes = require("./routes/dashboard.routes.js");
 const jobVacancyRoutes = require("./routes/jobVacancy.routes.js");
 const interviewRoutes = require("./routes/interview.routes.js");
+const candidateRoutes = require("./routes/candidate.routes.js");
 
 // Middleware
 app.use(
@@ -36,6 +37,7 @@ app.use("/preformance-reviews", preformanceReviewRoutes);
 app.use("/dashboard", dashboardRoutes);
 app.use("/job-vacancy", jobVacancyRoutes);
 app.use("/interviews", interviewRoutes);
+app.use("/candidates", candidateRoutes);
 
 // connect to database and listen on Port 3000
 async function startServer() {
