@@ -236,4 +236,5 @@ module.exports = {
   updateOneCandidate,
   updateCandidateStatus,
   deleteOneCandidate,
+  getMyCandidates,
 };

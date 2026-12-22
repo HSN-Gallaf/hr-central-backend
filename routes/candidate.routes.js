@@ -7,6 +7,8 @@ router.post("/", verifyToken, candidateController.createOneCandidate);
 
 router.get("/", verifyToken, isAllowed, candidateController.getAllCandidates);
 
+router.get("/my-candidates", verifyToken, candidateController.getMyCandidates);
+
 router.get(
   "/:candidateId",
   verifyToken,
