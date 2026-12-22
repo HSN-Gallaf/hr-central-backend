@@ -3,17 +3,17 @@ const mongoose = require("mongoose");
 const interviewSchema = new mongoose.Schema(
   {
     candidate: {
-      type: ObjectId,
+      type: mongoose.Schema.Types.ObjectId,
       ref: "Candidate",
       required: true,
     },
     interviewer: {
-      type: ObjectId,
+      type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
     },
     jobVacancy: {
-      type: ObjectId,
+      type: mongoose.Schema.Types.ObjectId,
       ref: "JobVacancy",
       required: true,
     },
