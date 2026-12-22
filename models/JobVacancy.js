@@ -29,7 +29,7 @@ const jobVacancySchema = new mongoose.Schema(
       min: 0,
     },
     position: {
-      type: ObjectId,
+      type: mongoose.Schema.Types.ObjectId,
       ref: "Position",
       required: true,
     },

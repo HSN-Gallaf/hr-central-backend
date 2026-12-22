@@ -18,7 +18,7 @@ router.put(
   "/:vacancyId",
   verifyToken,
   isAllowed,
-  jobVacancyController.updateOneVacancys,
+  jobVacancyController.updateOneVacancy,
 );
 
 router.delete(
