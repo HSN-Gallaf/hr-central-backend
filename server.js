@@ -35,7 +35,7 @@ app.use("/positions", positionRoutes);
 app.use("/requests", requestRoutes);
 app.use("/preformance-reviews", preformanceReviewRoutes);
 app.use("/dashboard", dashboardRoutes);
-app.use("/job-vacancy", jobVacancyRoutes);
+app.use("/job-vacancies", jobVacancyRoutes);
 app.use("/interviews", interviewRoutes);
 app.use("/candidates", candidateRoutes);
 
