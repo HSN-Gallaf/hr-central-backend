@@ -194,10 +194,41 @@ const deleteOneInterview = async (req, res) => {
   }
 };
 
+const getMyInterviews = async (req, res) => {
+  try {
+    if (req.user.role !== "job-seeker")
+      return res
+        .status(403)
+        .json({ message: "You are not authorized to access this page" });
+
+    const candidate = await Candidate.findOne({
+      user: req.user._id,
+    });
+
+    if (!candidate) res.status(404).json({ message: "Candidate not found" });
+
+    const myInterviews = await Interview.find({
+      candidate: candidate._id,
+    }).populate(["candidate", "interviewer", "jobVacancy"]);
+
+    return res.status(200).json(myInterviews);
+  } catch (err) {
+    console.log(err);
+    if (err.name === "CastError") {
+      return res.status(400).json({ message: "Invalid interview ID" });
+    }
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
+
 module.exports = {
   createOneInterview,
   getAllInterviews,
   getOneInterview,
   updateOneInterview,
   deleteOneInterview,
+  getMyInterviews,
 };

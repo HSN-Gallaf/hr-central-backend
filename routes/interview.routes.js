@@ -12,12 +12,9 @@ router.post(
 
 router.get("/", verifyToken, isAllowed, interviewController.getAllInterviews);
 
-router.get(
-  "/:interviewId",
-  verifyToken,
-  isAllowed,
-  interviewController.getOneInterview,
-);
+router.get("/my-interviews", verifyToken, interviewController.getMyInterviews);
+
+router.get("/:interviewId", verifyToken, interviewController.getOneInterview);
 
 router.put(
   "/:interviewId",
