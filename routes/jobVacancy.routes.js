@@ -23,4 +23,11 @@ router.delete(
   jobVacancyController.deleteOneVacancy,
 );
 
+router.get(
+  "/:vacancyId/candidates",
+  verifyToken,
+  isAllowed,
+  jobVacancyController.getVacancyCandidates,
+);
+
 module.exports = router;

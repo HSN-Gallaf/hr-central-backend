@@ -167,10 +167,35 @@ const deleteOneVacancy = async (req, res) => {
   }
 };
 
+const getVacancyCandidates = async (req, res) => {
+  try {
+    const vacancy = await JobVacancy.findById(req.params.vacancyId).populate(
+      "candidates",
+    );
+
+    if (!vacancy)
+      return res.status(404).json({ message: "Job Vacancy not found" });
+
+    return res.status(200).json({
+      candidates: vacancy.candidates,
+    });
+  } catch (err) {
+    console.log(err);
+    if (err.name === "CastError") {
+      return res.status(400).json({ message: "Invalid vacancy ID" });
+    }
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
+
 module.exports = {
   createOneVacancy,
   getAllVacancies,
   getOneVacancy,
   updateOneVacancy,
   deleteOneVacancy,
+  getVacancyCandidates,
 };
